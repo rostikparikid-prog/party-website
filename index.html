@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вписка | Black & White Party</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --black: #121212;
+            --dark-gray: #1e1e1e;
+            --medium-gray: #2d2d2d;
+            --light-gray: #3d3d3d;
+            --white: #f0f0f0;
+            --text-gray: #b0b0b0;
+            --accent: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Видео-фон для шапки */
+        .video-header {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+        }
+        
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 3;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+        
+        .logo span {
+            color: var(--white);
+            background-color: var(--medium-gray);
+            padding: 0 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--white);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+        
+        .party-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        .info-item {
+            background-color: rgba(30, 30, 30, 0.8);
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background-color: rgba(30, 30, 30, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .tab-btn:hover, .tab-btn.active {
+            background-color: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+        }
+        
+        .section {
+            padding: 4rem 0;
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--white);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .organizers-grid, .guests-grid, .sponsors-grid, .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .person-card, .sponsor-card {
+            background-color: var(--dark-gray);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .person-card:hover, .sponsor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-color: var(--white);
+        }
+        
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            border: 3px solid var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--medium-gray);
+        }
+        
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .avatar-initials {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--white);
+        }
+        
+        .person-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .person-role {
+            color: var(--text-gray);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            color: var(--white);
+            background-color: var(--medium-gray);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+        }
+        
+        .sponsor-logo {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+        
+        .sponsor-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .sponsor-tier {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background-color: var(--medium-gray);
+            color: var(--white);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .party-details {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--dark-gray);
+            border-radius: 10px;
+            padding: 2rem;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .detail-item {
+            display: flex;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+        
+        .detail-icon {
+            background-color: var(--medium-gray);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .detail-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+        
+        .detail-content p {
+            color: var(--text-gray);
+        }
+        
+        .map-placeholder {
+            background-color: var(--dark-gray);
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .map-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+        
+        footer {
+            background-color: var(--dark-gray);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+        }
+        
+        .copyright {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background-color: rgba(30, 30, 30, 0.8);
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 100px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--white);
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: var(--white);
+        }
+        
+        /* Счетчик гостей в видео-шапке */
+        .guest-counter-video {
+            background-color: rgba(30, 30, 30, 0.8);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        .guest-counter-video i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+        
+        .guest-counter-video span {
+            font-size: 1.1rem;
+            color: var(--white);
+        }
+        
+        #guest-count-video {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--white);
+            margin: 0 5px;
+        }
+        
+        /* Счетчик гостей (старый для обычных секций) */
+        .guest-counter {
+            background-color: var(--dark-gray);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .guest-counter i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+        
+        .guest-counter span {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+        }
+        
+        #guest-count {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--white);
+            margin: 0 5px;
+        }
+        
+        /* Кнопка CTA */
+        .cta-button {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .btn-confirm {
+            background-color: var(--white);
+            color: var(--black);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .btn-confirm:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Список правил */
+        .rules-list {
+            background-color: var(--dark-gray);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .rules-list ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .rules-list li {
+            margin-bottom: 10px;
+            color: var(--text-gray);
+        }
+        
+        @media (max-width: 768px) {
+            .video-header {
+                height: 80vh;
+                min-height: 500px;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .party-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 90%;
+                max-width: 300px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .organizers-grid, .guests-grid, .sponsors-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .video-header {
+                height: 70vh;
+                min-height: 400px;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+                padding: 0.8rem 0.5rem;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Видео-шапка -->
+    <div class="video-header">
+        <video autoplay muted loop playsinline class="video-bg">
+            <!-- Замените src на путь к вашему видео -->
+            <source src="video.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+        </video>
+        <div class="video-overlay"></div>
+        
+        <div class="header-content container">
+            <div class="logo">ВПИСКА 2026</div>
+            <p class="tagline">Отрываемся по полной! Музыка, танцы до утра и своя тусовка. Никаких взрослых, только наша атмосфера. Приходи, если готов к эпичной ночи!</p>
+            
+            <div class="party-info">
+                <div class="info-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Суббота, 3 января 2026</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span>20:00 - до рассвета</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Секретная локация (адрес в ТГ)</span>
+                </div>
+            </div>
+            
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Дней</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Часов</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Минут</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Секунд</div>
+                </div>
+            </div>
+            
+            <!-- Счетчик гостей в видео-шапке -->
+            <div class="guest-counter-video">
+                <i class="fas fa-users"></i>
+                <span>Уже подтвердили участие: </span>
+                <span id="guest-count-video">68</span>
+                <span> гостей</span>
+            </div>
+            
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="about">О вписке</button>
+                <button class="tab-btn" data-tab="rules">Правила</button>
+                <button class="tab-btn" data-tab="organizers">Организаторы</button>
+                <button class="tab-btn" data-tab="guests">Гости</button>
+                <button class="tab-btn" data-tab="sponsors">Спонсоры</button>
+                <button class="tab-btn" data-tab="faq">FAQ</button>
+            </div>
+        </div>
+    </div>
+    
+    <main class="container">
+        <!-- О вписке -->
+        <section id="about" class="section active">
+            <h2 class="section-title">О нашей вписке</h2>
+            <div class="party-details">
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Что будет?</h3>
+                        <p>Знаковая вечеринка в избранном кругу. Мы собираем самую яркую компанию: элегантные девушки, стильные и уверенные молодые люди. Ожидается динамичная атмосфера, новые знакомства, непринужденное общение и полная свобода самовыражения. Организованы тематические зоны: танцпол с качественным звуком, комфортная лаунж-зона для общения и отдельное пространство для приватных бесед.</p>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Музыкальная программа</h3>
+                        <p>20:00–22:00 — живое выступление, современные и классические кавер-версии популярных треков.<br>
+                        22:00–02:00 — диджей-сеты от резидентов, которые зададут ритм вечера.<br>
+                        После 02:00 — открытая дека для желающих выступить и караоке для всех участников.</p>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Бар и напитки</h3>
+                        <p>Полноценный бар с авторскими коктейлями, широкий выбор напитков, включая пиво и крепкий алкоголь. Для девушек предусмотрены специальные предложения. Разрешено приносить свои напитки. В течение вечера будут подаваться закуски, пицца, бургеры и другие блюда.</p>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Важная информация</h3>
+                        <p>• Адрес мероприятия сообщается только подтвержденным участникам за сутки в Telegram.<br>
+                        • Дресс-код для девушек: элегантные и стильные наряды.<br>
+                        • Для молодых людей: смарт-кэжуал или классический клубный стиль.<br>
+                        • Вход строго по предварительному списку. Необходимо подтвердить участие у организаторов.<br>
+                        • Основное требование — позитивный настрой и готовность к яркому вечеру.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <p>Секретная локация</p>
+                <p>Адрес будет отправлен в Telegram за 24 часа до начала</p>
+            </div>
+            
+            <!-- Кнопка подтверждения -->
+            <div class="cta-button">
+                <a href="https://t.me/mopnyy" class="btn-confirm">
+                    <i class="fab fa-telegram"></i> Подтвердить участие в Telegram
+                </a>
+            </div>
+            
+            <!-- Счетчик гостей в обычной секции -->
+            <div class="guest-counter">
+                <i class="fas fa-users"></i>
+                <span>Уже подтвердили участие: </span>
+                <span id="guest-count">68</span>
+                <span> гостей</span>
+            </div>
+        </section>
+        
+        <!-- Правила -->
+        <section id="rules" class="section">
+            <h2 class="section-title">Правила мероприятия</h2>
+            <div class="rules-list">
+                <h3><i class="fas fa-exclamation-triangle"></i> Основные правила:</h3>
+                <ul>
+                    <li>18+ (при себе удостоверение личности)</li>
+                    <li>Курение только в определенных зонах</li>
+                    <li>Уважительное отношение ко всем гостям</li>
+                    <li>Запрещена фото/видеосъемка без разрешения</li>
+                    <li>Ответственность за личные вещи</li>
+                    <li>Запрещены любые формы агрессии и дискриминации</li>
+                    <li>Соблюдение дресс-кода обязательно</li>
+                    <li>Вход только по предварительной регистрации</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Организаторы -->
+        <section id="organizers" class="section">
+            <h2 class="section-title">Организаторы вписки</h2>
+            <div class="organizers-grid">
+                <div class="person-card">
+                    <div class="avatar">
+                        <img src="1.jpg" alt="mopnyy" class="avatar-img">
+                    </div>
+                    <h3 class="person-name">mopnyy</h3>
+                    <div class="person-role">Главный организатор</div>
+                    <div class="social-links">
+                        <a href="https://t.me/mopnyy"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="person-card">
+                    <div class="avatar">
+                        <img src="2.jpg" alt="Шохрух" class="avatar-img">
+                    </div>
+                    <h3 class="person-name">Шохрух Йулдошев</h3>
+                    <div class="person-role">Владелец дома</div>
+                    <div class="social-links">
+                        <a href="https://vk.com/id217893418"><i class="fab fa-vk"></i></a>
+                    </div>
+                </div>
+                
+                <div class="person-card">
+                    <div class="avatar">
+                        <img src="3.jpg" alt="arbuz" class="avatar-img">
+                    </div>
+                    <h3 class="person-name">arbuz</h3>
+                    <div class="person-role">Помощник организатора</div>
+                    <div class="social-links">
+                        <a href="https://t.me/Idyo3j_buR7_bot"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Гости -->
+        <section id="guests" class="section">
+            <h2 class="section-title">Наши гости</h2>
+            <div class="guests-grid">
+                <!-- Гость 1 -->
+                <div class="person-card">
+                    <div class="avatar">
+                        <div class="avatar-initials"></div>
+                    </div>
+                    <h3 class="person-name">Негр</h3>
+                    <div class="person-role">Педик</div>
+                </div>
+                
+                <!-- Гость 2 -->
+                <div class="person-card">
+                    <div class="avatar">
+                        <div class="avatar-initials"></div>
+                    </div>
+                    <h3 class="person-name"></h3>
+                    <div class="person-role"></div>
+                </div>
+                
+                <!-- Гость 3 -->
+                <div class="person-card">
+                    <div class="avatar">
+                        <div class="avatar-initials"></div>
+                    </div>
+                    <h3 class="person-name"></h3>
+                    <div class="person-role"></div>
+                </div>
+                
+                <!-- Гость 4 -->
+                <div class="person-card">
+                    <div class="avatar">
+                        <div class="avatar-initials"></div>
+                    </div>
+                    <h3 class="person-name"></h3>
+                    <div class="person-role"></div>
+                </div>
+                
+                <!-- Гость 5 -->
+                <div class="person-card">
+                    <div class="avatar">
+                        <div class="avatar-initials"></div>
+                    </div>
+                    <h3 class="person-name"></h3>
+                    <div class="person-role"></div>
+                </div>
+                
+                <!-- Гость 6 -->
+                <div class="person-card">
+                    <div class="avatar">
+                        <div class="avatar-initials"></div>
+                    </div>
+                    <h3 class="person-name"></h3>
+                    <div class="person-role"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Спонсоры -->
+        <section id="sponsors" class="section">
+            <h2 class="section-title">Спонсоры вписки</h2>
+            <div class="sponsors-grid">
+                <div class="sponsor-card">
+                    <div class="sponsor-logo">
+                        <i class="fa-brands fa-twitch"></i>
+                    </div>
+                    <h3 class="sponsor-name">Yuniko07</h3>
+                    <div class="sponsor-tier">Официальный стрим-партнёр</div>
+                    <p>Обеспечивает прямую трансляцию мероприятия на своей платформе. Благодаря этому событие станет доступным для широкой онлайн-аудитории, а ключевые моменты вечера будут сохранены в записи.</p>
+                </div>
+                
+                <div class="sponsor-card">
+                    <div class="sponsor-logo">
+                        <i class="fa-solid fa-shield"></i>
+                    </div>
+                    <h3 class="sponsor-name">Delta</h3>
+                    <div class="sponsor-tier">Безопасность</div>
+                    <p>На мероприятии присутствует профессиональная охранная служба мирового уровня. Специалисты с международным опытом работы обеспечивают безопасность, не нарушая атмосферу приватности и комфорта.</p>
+                </div>
+                
+                <div class="sponsor-card">
+                    <div class="sponsor-logo">
+                        <i class="fa-brands fa-soundcloud"></i>
+                    </div>
+                    <h3 class="sponsor-name">SoundCloud</h3>
+                    <div class="sponsor-tier">Музыкальный партнёр</div>
+                    <p>Основная платформа для музыкального сопровождения мероприятия. Все треки и диджей-сеты транслируются напрямую с SoundCloud, обеспечивая доступ к обширной библиотеке и высокое качество звучания.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ -->
+        <section id="faq" class="section">
+            <h2 class="section-title">Частые вопросы</h2>
+            <div class="party-details">
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Сколько стоит вход?</h3>
+                        <p>Вход строго по приглашениям от организаторов. Бесплатно для утверждённых гостей.</p>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Можно ли привести друзей?</h3>
+                        <p>Только по предварительному согласованию с организаторами в Telegram.</p>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Что с парковкой?</h3>
+                        <p>Бесплатная парковка на территории. Приезжайте на такси или каршеринге.</p>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Есть ли дресс-код?</h3>
+                        <p>Да, дресс-код: чёрное и белое. Девушкам - элегантные наряды, парням - смарт-кэжуал или клубный стиль.</p>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Можно ли приносить свои напитки?</h3>
+                        <p>Да, можно приносить свои напитки. Также будет работать бар с авторскими коктейлями.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Присоединяйся к нашей легендарной вписке!</p>
+            <div class="footer-links">
+                <a href="https://t.me/+NOZOToc743M4MGFi"><i class="fab fa-telegram"></i> Telegram-канал</a>
+                <a href="#"><i class="fab fa-vk"></i> Группа ВК</a>
+                <a href="#"><i class="fas fa-envelope"></i> Написать организаторам</a>
+            </div>
+            
+            <!-- Кнопка подтверждения в футере -->
+            <div class="cta-button">
+                <a href="https://t.me/mopnyy" class="btn-confirm">
+                    <i class="fab fa-telegram"></i> Подтвердить участие
+                </a>
+            </div>
+            
+            <p class="copyright">© 2026 Black & White Party. Сайт создан mopnyy. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Переключение между разделами
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const sections = document.querySelectorAll('.section');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Удаляем активный класс у всех кнопок и разделов
+                tabBtns.forEach(b => b.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+                
+                // Добавляем активный класс нажатой кнопке
+                btn.classList.add('active');
+                
+                // Находим соответствующий раздел и делаем его активным
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Таймер обратного отсчета до 3 января 2026 20:00
+        function updateCountdown() {
+            const partyDate = new Date('January 3, 2026 20:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = partyDate - now;
+            
+            if (timeLeft > 0) {
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            } else {
+                // Если время события наступило
+                document.querySelector('.countdown').innerHTML = '<div style="font-size: 2rem; font-weight: bold;">Вписка уже началась! Присоединяйся!</div>';
+            }
+        }
+        
+        // Обновляем счетчик каждую секунду
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Инициализация при загрузке
+        
+        // Добавляем плавную прокрутку при нажатии на табы
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = btn.getAttribute('data-tab');
+                const targetSection = document.getElementById(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Анимация счетчиков гостей
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимация для счетчика гостей в видео-шапке
+            const guestCountVideoElement = document.getElementById('guest-count-video');
+            const guestCountElement = document.getElementById('guest-count');
+            let currentCount = 20;
+            const targetCount = 100;
+            
+            function animateCounter(element) {
+                if (currentCount < targetCount) {
+                    currentCount++;
+                    element.textContent = currentCount;
+                    setTimeout(() => animateCounter(element), 50);
+                }
+            }
+            
+            // Запускаем анимацию через полсекунды после загрузки
+            setTimeout(() => {
+                animateCounter(guestCountVideoElement);
+                animateCounter(guestCountElement);
+            }, 500);
+            
+            // Воспроизведение видео в цикле (уже настроено через атрибуты HTML)
+            // Проверяем, есть ли видео
+            const videoElement = document.querySelector('.video-bg');
+            if (videoElement) {
+                // Устанавливаем событие на завершение видео для перезапуска
+                videoElement.addEventListener('ended', function() {
+                    this.currentTime = 0;
+                    this.play();
+                }, false);
+                
+                // Автоматическое воспроизведение
+                videoElement.play().catch(e => {
+                    console.log("Автовоспроизведение не сработало:", e);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
